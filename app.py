@@ -12,7 +12,7 @@ app = Flask(__name__)
 # LOAD MACHINE LEARNING MODELS
 # =====================================
 
-car_model = joblib.load("models/vehicle_model.pkl")
+car_model = joblib.load("models/vehicle_model_compressed.pkl")
 bike_model = joblib.load("models/bike_model.pkl")
 electronics_model = joblib.load("models/electronics_model.pkl")
 

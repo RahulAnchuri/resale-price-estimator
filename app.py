@@ -22,7 +22,7 @@ electronics_model = joblib.load("models/electronics_model.pkl")
 # =====================================
 
 car_data = pd.read_csv("datasets/vehicles.csv")
-bike_data = pd.read_csv("datasets/bikes.csv")
+bike_data = pd.read_csv("datasets/Bikes.csv")
 
 
 # Get car brands and models

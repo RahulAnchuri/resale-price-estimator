@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Resale Price Estimator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d3557;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #1d70d6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1557a5;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #1d70d6;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Vehicle Resale Price Estimator</h1>
+
+    <form action="/vehicle" method="POST">
+
+        <!-- Vehicle Type -->
+        <div class="form-group">
+            <label>Vehicle Type</label>
+
+            <select name="vehicle_type" id="vehicle_type"
+                    onchange="changeVehicleFields()" required>
+
+                <option value="">Select Vehicle Type</option>
+                <option value="car">Car</option>
+                <option value="bike">Bike</option>
+
+            </select>
+        </div>
+
+
+        <!-- Brand -->
+        <div class="form-group">
+            <label>Vehicle Brand</label>
+
+            <select name="brand" id="brand" required>
+                <option value="">Select Vehicle Type First</option>
+            </select>
+        </div>
+
+
+        <!-- Model -->
+        <div class="form-group">
+            <label>Vehicle Model</label>
+
+            <select name="model" id="model" required>
+                <option value="">Select Brand First</option>
+            </select>
+        </div>
+
+
+        <!-- Year -->
+        <div class="form-group">
+            <label>Manufacturing Year</label>
+
+            <input type="number"
+                   name="year"
+                   min="1990"
+                   max="2026"
+                   placeholder="Example: 2022"
+                   required>
+        </div>
+
+
+        <!-- Kilometers -->
+        <div class="form-group">
+            <label>Kilometers Driven</label>
+
+            <input type="number"
+                   name="km_driven"
+                   min="0"
+                   placeholder="Example: 25000"
+                   required>
+        </div>
+
+
+        <!-- Owner -->
+        <div class="form-group hidden" id="owner_group">
+            <label>Number of Previous Owners</label>
+
+            <select name="owner" id="owner">
+                <option value="">Select Owner</option>
+                <option value="1st owner">1st Owner</option>
+                <option value="2nd owner">2nd Owner</option>
+                <option value="3rd owner">3rd Owner</option>
+                <option value="4th owner">4th Owner</option>
+            </select>
+        </div>
+
+
+        <!-- Fuel Type -->
+        <div class="form-group hidden" id="fuel_group">
+            <label>Fuel Type</label>
+
+            <select name="fuel_type" id="fuel_type">
+                <option value="">Select Fuel Type</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="CNG">CNG</option>
+                <option value="LPG">LPG</option>
+            </select>
+        </div>
+
+
+        <!-- Transmission -->
+        <div class="form-group hidden" id="transmission_group">
+            <label>Transmission Type</label>
+
+            <select name="transmission_type" id="transmission_type">
+                <option value="">Select Transmission</option>
+                <option value="Manual">Manual</option>
+                <option value="Automatic">Automatic</option>
+            </select>
+        </div>
+
+
+        <button type="submit">Predict Resale Price</button>
+
+    </form>
+
+    <a href="/" class="back-link">Back to Home</a>
+
+</div>
+
+
+<script>
+
+// Actual models received from Flask
+const carModels = {{ car_models | tojson }};
+
+const bikeModels = {{ bike_models | tojson }};
+
+
+// Get HTML elements
+const vehicleType = document.getElementById("vehicle_type");
+const brandSelect = document.getElementById("brand");
+const modelSelect = document.getElementById("model");
+
+
+// Change fields based on vehicle type
+function changeVehicleFields() {
+
+    const type = vehicleType.value;
+
+    const ownerGroup = document.getElementById("owner_group");
+    const fuelGroup = document.getElementById("fuel_group");
+    const transmissionGroup = document.getElementById("transmission_group");
+
+    const owner = document.getElementById("owner");
+    const fuel = document.getElementById("fuel_type");
+    const transmission = document.getElementById("transmission_type");
+
+    if (type === "car") {
+
+        ownerGroup.classList.add("hidden");
+        fuelGroup.classList.remove("hidden");
+        transmissionGroup.classList.remove("hidden");
+
+        owner.required = false;
+        fuel.required = true;
+        transmission.required = true;
+
+    }
+
+    else if (type === "bike") {
+
+        ownerGroup.classList.remove("hidden");
+        fuelGroup.classList.add("hidden");
+        transmissionGroup.classList.add("hidden");
+
+        owner.required = true;
+        fuel.required = false;
+        transmission.required = false;
+
+    }
+
+    else {
+
+        ownerGroup.classList.add("hidden");
+        fuelGroup.classList.add("hidden");
+        transmissionGroup.classList.add("hidden");
+
+        owner.required = false;
+        fuel.required = false;
+        transmission.required = false;
+
+    }
+
+    updateBrands();
+}
+
+
+// Load brands from the selected dataset
+function updateBrands() {
+
+    const type = vehicleType.value;
+
+    brandSelect.innerHTML = '<option value="">Select Brand</option>';
+
+    modelSelect.innerHTML = '<option value="">Select Brand First</option>';
+
+    let selectedData = {};
+
+    if (type === "car") {
+        selectedData = carModels;
+    }
+
+    else if (type === "bike") { 
+        selectedData = bikeModels;
+    }
+
+    Object.keys(selectedData).sort().forEach(function(brand) {
+
+        const option = document.createElement("option");
+
+        option.value = brand;
+        option.textContent = brand;
+
+        brandSelect.appendChild(option);
+
+    });
+
+}
+
+
+// Load models according to selected brand
+brandSelect.addEventListener("change", function() {
+
+    const type = vehicleType.value;
+    const selectedBrand = brandSelect.value;
+
+    modelSelect.innerHTML = '<option value="">Select Model</option>';
+
+    let models = [];
+
+    if (type === "car") {
+        models = carModels[selectedBrand] || [];
+    }
+
+    else if (type === "bike") {
+        models = bikeModels[selectedBrand] || [];
+    }
+
+    models.forEach(function(model) {
+
+        const option = document.createElement("option");
+
+        option.value = model;
+        option.textContent = model;
+
+        modelSelect.appendChild(option);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+git config --global user.name "Your GitHub Username"
+git config --global user.email "Your GitHub Email"

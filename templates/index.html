@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResaleValue | Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Resale<span>Value.</span></div>
+
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/vehicle">Vehicles</a>
+        <a href="#electronics">Electronics</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="hero">
+        <div class="section-label" style="color:#cbd8ff;">
+            SMART RESALE VALUATION PLATFORM
+        </div>
+
+        <h1>Find the Right Value for Your Pre-Owned Products</h1>
+
+        <p>
+            Get an estimated resale price using Machine Learning.
+            Enter your product details and discover its estimated value.
+        </p>
+
+        <a href="/vehicle" class="hero-button">
+            Start Vehicle Valuation →
+        </a>
+    </div>
+
+
+    <div class="section-heading">
+        <div>
+            <div class="section-label">OUR SERVICES</div>
+            <h2>Choose a Category</h2>
+        </div>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🚗</div>
+
+            <h2>Vehicle Valuation</h2>
+
+            <p>
+                Estimate the resale value of your used car
+                based on brand, model, age, mileage and condition-related details.
+            </p>
+
+            <a href="/vehicle" class="card-button">
+                Estimate Vehicle Price →
+            </a>
+        </div>
+
+        <div class="card" id="electronics">
+            <div class="card-icon">📱</div>
+
+            <h2>Electronics Valuation</h2>
+
+            <p>
+                Estimate the resale value of smartphones
+                and other pre-owned electronic devices.
+            </p>
+                  
+                <a href="/electronics" class="card-button">Start Valuation</a>
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 ResaleValue. Machine Learning Based Price Valuation System.
+</footer>
+
+</body>
+</html>

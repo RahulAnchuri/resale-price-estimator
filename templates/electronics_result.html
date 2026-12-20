@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Electronics Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ResaleValue.</div>
+
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/electronics">Electronics</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="result-box">
+
+            <h1>Prediction Successful!</h1>
+
+            <p>Estimated Electronics Resale Price</p>
+
+            <div class="price">
+                ₹{{ "{:,}".format(price) }}
+            </div>
+
+            <p class="form-note">
+                This is an approximate estimated price based on
+                the machine learning model and currency conversion.
+            </p>
+
+            <div class="result-actions">
+                <a href="/electronics" class="card-button">
+                    Predict Again
+                </a>
+
+                <a href="/" class="card-button">
+                    Dashboard
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
